@@ -210,8 +210,12 @@ jobs:
           PY
             nohup python3 /tmp/ts_funnel_bridge.py >/tmp/ts_bridge.log 2>&1 &
             sleep 2
-            curl -fsS http://127.0.0.1:8000/health && echo "MASTER_PC_IP=127.0.0.1" >> "$GITHUB_ENV"
-            echo "✅ HTTPS Funnel Bridge san sang!"
+            echo "MASTER_PC_IP=127.0.0.1" >> "$GITHUB_ENV"
+            if curl -fsS http://127.0.0.1:8000/health >/dev/null; then
+              echo "✅ HTTPS Funnel Bridge san sang (PC Master online)!"
+            else
+              echo "⚠️ PC Master dang ngu hoac tam ngat ket noi — da dat MASTER_PC_IP=127.0.0.1, Bridge se tu ket noi lai khi PC thuc day!"
+            fi
           fi
 
       - name: 5. Preflight Fail-Fast Guard (<60s chong chay mu 5 gio)
