@@ -490,15 +490,7 @@ jobs:
           fi
 
           CUR="${{ inputs.industry || 'all_7_nganh' }}"
-          case "$CUR" in
-            thuoc_la) NEXT=fmcg;;
-            fmcg) NEXT=pharma;;
-            pharma) NEXT=horeca;;
-            horeca) NEXT=nong_nghiep;;
-            nong_nghiep) NEXT=automotive;;
-            automotive) NEXT=vlxd;;
-            *) NEXT=thuoc_la;;
-          esac
+          NEXT="$CUR"
           echo "🚀 Ca hien tai: $CUR ──► Kich hoat ca tiep theo: $NEXT"
           gh workflow run kronos_distributed_crawler_v20.yml \
             --repo "${{ github.repository }}" --ref "${{ github.ref_name }}" \
